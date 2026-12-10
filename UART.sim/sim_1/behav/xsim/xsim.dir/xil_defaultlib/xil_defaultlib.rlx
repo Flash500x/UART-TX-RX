@@ -2,7 +2,9 @@
 2020.2
 Jun 16 2026
 11:10:11
-C:/Users/asus/Downloads/Verilog/UART/UART.sim/sim_1/behav/xsim/glbl.v,1773749341,verilog,,,,glbl,,,,,,,,
-C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sim_1/new/tx_sim_uart.v,1796811604,verilog,,,,tx_sim_uart,,,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
-C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/TX.v,1796710049,verilog,,C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/baud_gen.v,,TX,,,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
-C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/baud_gen.v,1796811521,verilog,,C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sim_1/new/tx_sim_uart.v,,baud_gen,,,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.sim/sim_1/behav/xsim/glbl.v,1773749341,verilog,,,,glbl,,uvm,,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sim_1/new/tx_sim_uart.v,1796881379,verilog,,,,tx_sim_uart,,uvm,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/RX.v,1796881379,verilog,,C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/TX.v,,RX;synchronizer,,uvm,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/TX.v,1796710049,verilog,,C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/baud_gen.v,,TX,,uvm,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/baud_gen.v,1796811521,verilog,,C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/top_module.v,,baud_gen,,uvm,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,
+C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sources_1/new/top_module.v,1796881135,verilog,,,,UART_top,,uvm,../../../../../../../../../AMDDesignTools/2026.1/Vivado/data/rsb/busdef,,,,,

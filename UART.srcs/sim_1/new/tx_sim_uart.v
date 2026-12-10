@@ -1,22 +1,22 @@
 `timescale 1ns / 1ps
 module tx_sim_uart;
-    parameter DIV = 4;              // clocks per tick
-    parameter OVS = 16;             // ticks per bit (must match TX)
-    parameter BIT = DIV*OVS;        // clocks per bit = 64
+    parameter DIV = 4;
+    parameter OVS = 16;
+    parameter BIT = DIV*OVS;
+    parameter N   = 6;
 
     reg clk = 0, rst = 0, tx_start = 0;
     reg [7:0] data_in = 0;
-    wire [7:0] tx_data;
-    wire tx_busy, tx_done, tx, tick;
-    integer i, errors = 0;
-    reg [7:0] rx_byte;
+    wire [7:0] rx_data;
+    wire tx_busy, tx_done, rx_done, frame_err;
 
-    TX #(.DATA_WIDTH(8)) dut (
-        .clk(clk), .tick(tick), .rst(rst), .tx_start(tx_start),
-        .data_in(data_in), .tx_data(tx_data),
-        .tx_busy(tx_busy), .tx_done(tx_done), .tx(tx));
+    reg [7:0] vec [0:N-1];
+    integer k, j, errors = 0;
 
-    baud_gen #(.DIVISOR(DIV)) bg (.clk(clk), .rst(rst), .tick(tick));   // FIX 2: same divider as BIT
+    UART_top #(.DIV(DIV), .OVS(OVS), .DATA_WIDTH(8)) dut (
+        .clk(clk), .rst(rst), .tx_start(tx_start), .data_in(data_in),
+        .tx_busy(tx_busy), .tx_done(tx_done),
+        .rx_data(rx_data), .rx_done(rx_done), .frame_err(frame_err));
 
     always #5 clk = ~clk;
 
@@ -29,43 +29,41 @@ module tx_sim_uart;
         end
     endtask
 
-    task check(input [7:0] exp);
-        begin
-            @(negedge tx);
-            repeat(BIT/2) @(posedge clk);                                  // middle of start bit
-            if (tx !== 1'b0) begin $display("FAIL: bad start bit"); errors = errors + 1; end  // FIX 5
-            for (i = 0; i < 8; i = i + 1) begin
-                repeat(BIT) @(posedge clk);
-                rx_byte[i] = tx;                                          // LSB first
-            end
-            repeat(BIT) @(posedge clk);                                    // middle of stop bit
-            if (rx_byte == exp && tx === 1'b1)
-                $display("PASS: sent %h, got %h", exp, rx_byte);
-            else begin
-                $display("FAIL: sent %h, got %h, stop=%b", exp, rx_byte, tx);
-                errors = errors + 1;
-            end
-        end
-    endtask
+    always @(posedge frame_err) begin
+        $display("FAIL: frame error at %0t", $time);
+        errors = errors + 1;
+    end
 
     initial begin
-        $dumpfile("tb_TX.vcd");
+        vec[0] = 8'h41; vec[1] = 8'hA5; vec[2] = 8'hA3;
+        vec[3] = 8'h1A; vec[4] = 8'h00; vec[5] = 8'hFF;
+
+        $dumpfile("tb_uart.vcd");
         $dumpvars(0, tx_sim_uart);
         repeat(3) @(posedge clk);
-        @(negedge clk) rst = 1;                                           // FIX 3: release away from the edge
+        @(negedge clk) rst = 1;
 
         fork
-            begin send(8'h41); send(8'hA5); end
-            begin check(8'h41); check(8'hA5); end
+            for (k = 0; k < N; k = k + 1) send(vec[k]);
+            for (j = 0; j < N; j = j + 1) begin
+                @(posedge rx_done);
+                if (rx_data === vec[j])
+                    $display("PASS: sent %h, got %h", vec[j], rx_data);
+                else begin
+                    $display("FAIL: sent %h, got %h", vec[j], rx_data);
+                    errors = errors + 1;
+                end
+            end
         join
 
-        repeat(BIT) @(posedge clk);                                       // FIX 4: no wait on tx_done
-        $display(errors == 0 ? "*** ALL PASS" : "*** %0d FAILURE(S)", errors);
+        repeat(BIT) @(posedge clk);
+        if (errors == 0) $display("*** ALL PASS");
+        else             $display("*** %0d FAILURE(S)", errors);
         $finish;
     end
 
     initial begin
-        #100000;
+        #200000;
         $display("TIMEOUT");
         $finish;
     end

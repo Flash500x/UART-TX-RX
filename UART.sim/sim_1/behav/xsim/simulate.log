@@ -1,1 +1,9 @@
 Time resolution is 1 ps
+PASS: sent 41, got 41
+PASS: sent a5, got a5
+PASS: sent a3, got a3
+PASS: sent 1a, got 1a
+PASS: sent 00, got 00
+PASS: sent ff, got ff
+*** ALL PASS
+$finish called at time : 38795 ns : File "C:/Users/asus/Downloads/Verilog/UART/UART.srcs/sim_1/new/tx_sim_uart.v" Line 62
